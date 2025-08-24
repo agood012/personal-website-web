@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 export async function GET(request, { params }) {
-  const { docId } = params;
+  const { docId } = await params;
   
   if (!docId) {
     return NextResponse.json(

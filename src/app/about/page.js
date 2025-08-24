@@ -10,45 +10,35 @@ export default function About() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    async function fetchAboutContent() {
-      try {
-        setLoading(true);
-        setError(null);
-        
-        // Get auth token
-        const authResponse = await fetch('/api/auth/login', {
-          method: 'POST',
-        });
-        
+    setLoading(true);
+    setError(null);
+
+    fetch('/api/auth/login', { method: 'POST' })
+      .then(authResponse => {
         if (!authResponse.ok) {
           throw new Error('Failed to authenticate');
         }
-        
-        const authData = await authResponse.json();
-        
-        // Fetch document with token
-        const docResponse = await fetch('/api/docs/1BuvT2QuPQ3mymgyHZdl6QjGnKOFrvCUad_yMOd2X3CU', {
-          headers: {
-            'Authorization': `Bearer ${authData.access_token}`,
-          },
-        });
-        
+        return authResponse.json();
+      })
+      .then(authData =>
+        fetch('/api/docs/1BuvT2QuPQ3mymgyHZdl6QjGnKOFrvCUad_yMOd2X3CU', {
+          headers: { 'Authorization': `Bearer ${authData.access_token}` },
+        })
+      )
+      .then(docResponse => {
         if (!docResponse.ok) {
           throw new Error('Failed to fetch document');
         }
-        
-        const doc = await docResponse.json();
-        setContent(doc);
-      } catch (err) {
+        return docResponse.json();
+      })
+      .then(doc => setContent(doc))
+      .catch(err => {
         setError(err.message);
         console.error('Error fetching about content:', err);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchAboutContent();
+      })
+      .finally(() => setLoading(false));
   }, []);
+
   if (loading) {
     return (
       <>
@@ -77,7 +67,7 @@ export default function About() {
               </h2>
               <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-6">
                 <p className="text-red-800 dark:text-red-200 mb-4">
-                  Unable to load content from Google Docs
+                  Unable to load content
                 </p>
                 <p className="text-red-600 dark:text-red-400 text-sm">
                   Error: {error}
@@ -107,6 +97,7 @@ export default function About() {
                   fill
                   className="rounded-full object-cover"
                   sizes="256px"
+                  priority
                 />
               </div>
             </div>
