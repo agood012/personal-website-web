@@ -10,7 +10,7 @@ export default function Navigation() {
 
   return (
     <nav className="p-6">
-      <div className="max-w-4xl mx-auto flex justify-between items-center">
+      <div className="max-w-6xl mx-auto flex justify-between items-center">
         <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Andrew Good</h1>
         <div className="space-x-6">
           <Link
@@ -32,6 +32,16 @@ export default function Navigation() {
             }`}
           >
             About
+          </Link>
+          <Link
+            href="/projects"
+            className={`font-medium ${
+              isActive('/projects')
+                ? 'text-blue-600'
+                : 'text-gray-600 dark:text-gray-300 hover:text-blue-600'
+            }`}
+          >
+            Projects
           </Link>
           <Link
             href="/contact"

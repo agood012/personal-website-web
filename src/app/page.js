@@ -27,12 +27,12 @@ export default function Home() {
         </div>
 
         <div className="mt-20 grid md:grid-cols-3 gap-8">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
+          <a href="/projects" className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow">
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Projects</h3>
             <p className="text-gray-600 dark:text-gray-400">
               Explore my latest work and creative projects that showcase my skills and passion.
             </p>
-          </div>
+          </a>
           <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-md">
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">Experience</h3>
             <p className="text-gray-600 dark:text-gray-400">
