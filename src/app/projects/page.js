@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export default function Projects() {
   const projects = [
     {
@@ -14,7 +16,9 @@ export default function Projects() {
       github: {
         frontend: "https://github.com/agood012/productive-penny-web",
         backend: "https://github.com/agood012/blog-api-hub"
-      }
+      },
+      image: "/productive-penny-logo.png",
+      imageAlt: "Productive Penny Logo"
     },
     {
       title: "Personal Website",
@@ -25,7 +29,9 @@ export default function Projects() {
         "Built with Next.js for optimal performance and SEO",
         "Clean, responsive design focused on user experience"
       ],
-      tags: ["Next.js", "React", "Tailwind CSS"]
+      tags: ["Next.js", "React", "Tailwind CSS"],
+      image: "/me.jpeg",
+      imageAlt: "Profile Picture"
     },
     {
       title: "Real-Time Shot Metrics Dashboard",
@@ -36,7 +42,9 @@ export default function Projects() {
         "Enabled data-driven decision making with live performance analytics",
         "Streamlined coaching workflows with instant metric visualization"
       ],
-      tags: ["React", "Node.js", "Express", "Real-time Analytics",]
+      tags: ["React", "Node.js", "Express", "Real-time Analytics",],
+      icon: "📊",
+      iconBg: "bg-gray-100 dark:bg-gray-700"
     },
     {
       title: "Environmental Markets Platform",
@@ -47,7 +55,9 @@ export default function Projects() {
         "Simplified market analysis through intuitive data visualization",
         "Empowered users to take informed environmental action"
       ],
-      tags: ["React", "Vite", "Python", "Django", "Data Visualization"]
+      tags: ["React", "Vite", "Python", "Django", "Data Visualization"],
+      icon: "🌍",
+      iconBg: "bg-gray-100 dark:bg-gray-700"
     },
     {
       title: "Cloud Modernization Initiative",
@@ -59,7 +69,9 @@ export default function Projects() {
         "Implemented critical sync process for seamless data transition between legacy and modern systems",
         "Enabled cloud-native infrastructure for improved scalability"
       ],
-      tags: ["AWS", "Cloud Architecture", "System Migration", "Java", "Go"]
+      tags: ["AWS", "Cloud Architecture", "System Migration", "Java", "Go"],
+      icon: "☁️",
+      iconBg: "bg-gray-100 dark:bg-gray-700"
     },
     {
       title: "Player & Agent Portal",
@@ -71,7 +83,9 @@ export default function Projects() {
         "Developed internal approval workflow application",
         "Led database migration from DB2 to SQL Server with zero downtime"
       ],
-      tags: ["React", "Redux", "Java", "SQL Server", "Grails"]
+      tags: ["React", "Redux", "Java", "SQL Server", "Grails"],
+      icon: "⚽",
+      iconBg: "bg-gray-100 dark:bg-gray-700"
     },
     {
       title: "Math Education Platform",
@@ -82,7 +96,9 @@ export default function Projects() {
         "Created dynamic math problems using JavaScript generators for worksheets and assessments",
         "Improved React front-end for better learning outcomes"
       ],
-      tags: ["React", "JavaScript", "Education Tech"]
+      tags: ["React", "JavaScript", "Education Tech"],
+      icon: "📐",
+      iconBg: "bg-gray-100 dark:bg-gray-700"
     }
   ];
 
@@ -92,7 +108,7 @@ export default function Projects() {
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
           Featured Projects
         </h1>
-        <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl">
+        <p className="text-xl text-gray-600 dark:text-gray-400">
           A selection of recent work spanning financial services, sports technology, environmental tech, and personal projects.
         </p>
       </div>
@@ -104,15 +120,38 @@ export default function Projects() {
             className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow"
           >
             <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
-                  {project.title}
-                </h2>
-                <p className="text-lg text-gray-600 dark:text-gray-400">
-                  {project.company} • {project.year}
-                </p>
+              {/* Left side: Title/Company and Icon */}
+              <div className="flex-shrink-0">
+                {project.image ? (
+                  <div className="relative w-18 h-18 mr-2">
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
+                ) : (
+                  <div className="text-7xl opacity-75 pr-2">
+                    {project.icon}
+                  </div>
+                )}
               </div>
-              <div className="flex flex-col gap-2 mt-4 md:mt-0">
+
+              <div className="flex items-start gap-4 flex-1">
+                <div className="flex-1">
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
+                    {project.title}
+                  </h2>
+                  <p className="text-lg text-gray-600 dark:text-gray-400">
+                    {project.company} • {project.year}
+                  </p>
+                </div>
+                {/* Icon next to title */}
+              </div>
+
+              {/* Right side: Links */}
+              <div className="flex flex-col gap-2 mt-4 md:mt-0 md:ml-4">
                 {project.link && (
                   <a
                     href={project.link}

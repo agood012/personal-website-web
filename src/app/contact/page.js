@@ -77,7 +77,12 @@ export default function Contact() {
               </h3>
               
               <div className="space-y-4">
-                <div className="flex items-center">
+                <a
+                  href="https://linkedin.com/in/a-good"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                >
                   <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3">
                     <span className="text-white text-sm">🌐</span>
                   </div>
@@ -85,19 +90,24 @@ export default function Contact() {
                     <p className="text-gray-900 dark:text-white font-medium">LinkedIn</p>
                     <p className="text-gray-600 dark:text-gray-400">linkedin.com/in/a-good</p>
                   </div>
-                </div>
-                
-                <div className="flex items-center">
+                </a>
+
+                <a
+                  href="https://github.com/agood012"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                >
                   <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3">
                     <span className="text-white text-sm">💻</span>
                   </div>
                   <div>
                     <p className="text-gray-900 dark:text-white font-medium">GitHub</p>
-                    <p className="text-gray-600 dark:text-gray-400">github.com/agood012</p>
+                    <p className="text-gray-600 dark:text-gray-400 font-medium">github.com/agood012</p>
                   </div>
-                </div>
-                
-                <div className="flex items-center">
+                </a>
+
+                <div className="flex items-center p-3">
                   <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center mr-3">
                     <span className="text-white text-sm">📍</span>
                   </div>
