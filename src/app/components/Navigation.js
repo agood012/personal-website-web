@@ -10,7 +10,7 @@ export default function Navigation() {
 
   return (
     <nav className="p-6">
-      <div className="max-w-6xl mx-auto flex justify-between items-center">
+      <div className="max-w-5xl mx-auto flex justify-between items-center">
         <h1 className="text-2xl font-bold text-gray-800 dark:text-white">Andrew Good</h1>
         <div className="space-x-6">
           <Link

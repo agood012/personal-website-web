@@ -87,7 +87,7 @@ export default function Projects() {
   ];
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-12">
+    <main className="max-w-5xl mx-auto px-6 py-12">
       <div className="mb-12">
         <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
           Featured Projects
