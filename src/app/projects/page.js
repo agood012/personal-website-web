@@ -121,86 +121,91 @@ export default function Projects() {
             key={index}
             className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow"
           >
-            <div className={"flex flex-col md:flex-row md:items-start md:justify-between " + (project.github?.frontend && project.github?.backend ? "mb-0" : "mb-4")}>
-              {/* Left side: Title/Company and Icon */}
-              <div className="flex-shrink-0">
-                {project.image ? (
-                  <div className="relative w-18 h-18 mr-3">
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      className="object-cover rounded-lg"
-                    />
-                  </div>
-                ) : (
-                  <div className="text-7xl opacity-75 pr-2">
-                    {project.icon}
-                  </div>
-                )}
-              </div>
-
-              <div className="flex items-start gap-4 flex-1">
-                <div className="flex-1">
-                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-1">
-                    {project.title}
-                  </h2>
-                  <p className="text-lg text-gray-600 dark:text-gray-400">
-                    {project.company} • {project.year}
-                  </p>
-                </div>
-                {/* Icon next to title */}
-              </div>
-
-              {/* Right side: Links */}
-              <div className="flex flex-col gap-2 mt-4 md:mt-0 md:ml-4">
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
-                  >
-                    View Project →
-                  </a>
-                )}
-                {project.github && (
-                  <div className="flex flex-col gap-2 text-sm">
-                    {typeof project.github === 'string' ? (
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
-                      >
-                        GitHub →
-                      </a>
+            <div className="mb-4">
+              {/* Mobile: Icon and Title together, Links below */}
+              {/* Desktop: Icon and Title on left, Links on right */}
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
+                {/* Icon and Title Section */}
+                <div className="flex items-start gap-3 md:gap-4">
+                  {/* Icon */}
+                  <div className="flex-shrink-0">
+                    {project.image ? (
+                      <div className="relative w-16 h-16 md:w-18 md:h-18">
+                        <Image
+                          src={project.image}
+                          alt={project.imageAlt}
+                          fill
+                          className="object-cover rounded-lg"
+                        />
+                      </div>
                     ) : (
-                      <>
-                        {project.github.frontend && (
-                          <a
-                            href={project.github.frontend}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
-                          >
-                            Frontend →
-                          </a>
-                        )}
-                        {project.github.backend && (
-                          <a
-                            href={project.github.backend}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
-                          >
-                            Backend →
-                          </a>
-                        )}
-                      </>
+                      <div className="text-5xl md:text-6xl opacity-75">
+                        {project.icon}
+                      </div>
                     )}
                   </div>
-                )}
+
+                  {/* Title and Company */}
+                  <div className="flex-1 min-w-0">
+                    <h2 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-1">
+                      {project.title}
+                    </h2>
+                    <p className="text-base md:text-lg text-gray-600 dark:text-gray-400">
+                      {project.company} • {project.year}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Links Section */}
+                <div className="flex flex-col gap-2 items-start md:ml-4 md:flex-shrink-0">
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
+                    >
+                      View Project →
+                    </a>
+                  )}
+                  {project.github && (
+                    <div className="flex flex-wrap gap-3 text-sm">
+                      {typeof project.github === 'string' ? (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                        >
+                          GitHub →
+                        </a>
+                      ) : (
+                        <>
+                          {project.github.frontend && (
+                            <a
+                              href={project.github.frontend}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                            >
+                              Frontend →
+                            </a>
+                          )}
+                          {project.github.backend && (
+                            <a
+                              href={project.github.backend}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                            >
+                              Backend →
+                            </a>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
