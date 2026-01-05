@@ -25,10 +25,10 @@ export default function About() {
 
             <div className="text-gray-700 dark:text-gray-300 space-y-4">
               <p>
-                Welcome to my corner of the internet! I'm a passionate developer, designer, and creative thinker who loves building things that make a difference.
+                Welcome to my corner of the internet! I&apos;m a passionate developer, designer, and creative thinker who loves building things that make a difference.
               </p>
               <p>
-                With a background in web development and a keen eye for user experience, I enjoy creating digital solutions that are both functional and beautiful. When I'm not coding, you can find me exploring new technologies, reading about design trends, or working on personal projects.
+                With a background in web development and a keen eye for user experience, I enjoy creating digital solutions that are both functional and beautiful. When I&apos;m not coding, you can find me exploring new technologies, reading about design trends, or working on personal projects.
               </p>
               <p>
                 I believe in continuous learning and am always excited to take on new challenges that push me to grow both professionally and personally.

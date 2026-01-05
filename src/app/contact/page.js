@@ -66,7 +66,7 @@ export default function Contact() {
           </h2>
           
           <p className="text-lg text-gray-600 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-            I'd love to hear from you! Whether you have a project in mind, want to collaborate, 
+            I&apos;d love to hear from you! Whether you have a project in mind, want to collaborate,
             or just want to say hello, feel free to reach out.
           </p>
 
@@ -127,7 +127,7 @@ export default function Contact() {
               {success && (
                 <div className="mb-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
                   <p className="text-green-800 dark:text-green-200">
-                    ✓ Your message has been sent successfully! I'll get back to you soon.
+                    ✓ Your message has been sent successfully! I&apos;ll get back to you soon.
                   </p>
                 </div>
               )}
