@@ -14,8 +14,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Andrew Good - Personal Website",
+  title: "Andrew Good",
   description: "Personal website of Andrew Good - Developer, Designer, and Creative Thinker",
+  icons: {
+    icon: '/icon.svg',
+  },
 };
 
 export default function RootLayout({ children }) {

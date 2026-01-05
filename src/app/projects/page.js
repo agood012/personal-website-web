@@ -30,8 +30,8 @@ export default function Projects() {
         "Clean, responsive design focused on user experience"
       ],
       tags: ["Next.js", "React", "Tailwind CSS"],
-      image: "/me.jpeg",
-      imageAlt: "Profile Picture"
+      image: "/icon.svg",
+      imageAlt: "Personal Logo"
     },
     {
       title: "Real-Time Shot Metrics Dashboard",
@@ -123,7 +123,7 @@ export default function Projects() {
               {/* Left side: Title/Company and Icon */}
               <div className="flex-shrink-0">
                 {project.image ? (
-                  <div className="relative w-18 h-18 mr-2">
+                  <div className="relative w-18 h-18 mr-3">
                     <Image
                       src={project.image}
                       alt={project.imageAlt}

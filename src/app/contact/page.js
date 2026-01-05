@@ -207,7 +207,7 @@ export default function Contact() {
                   className={`w-full py-3 px-6 rounded-lg font-medium transition-colors ${
                     loading
                       ? 'bg-gray-400 cursor-not-allowed'
-                      : 'bg-blue-600 hover:bg-blue-700 text-white'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white cursor-pointer'
                   }`}
                 >
                   {loading ? 'Sending...' : 'Send Message'}
