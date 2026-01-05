@@ -30,6 +30,8 @@ export default function Projects() {
         "Clean, responsive design focused on user experience"
       ],
       tags: ["Next.js", "React", "Tailwind CSS"],
+      link: "https://andrewgood.dev",
+      github: "https://github.com/agood012/personal-website-web",
       image: "/icon.svg",
       imageAlt: "Personal Logo"
     },
@@ -119,7 +121,7 @@ export default function Projects() {
             key={index}
             className="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow"
           >
-            <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+            <div className={"flex flex-col md:flex-row md:items-start md:justify-between " + (project.github?.frontend && project.github?.backend ? "mb-0" : "mb-4")}>
               {/* Left side: Title/Company and Icon */}
               <div className="flex-shrink-0">
                 {project.image ? (
@@ -163,7 +165,7 @@ export default function Projects() {
                   </a>
                 )}
                 {project.github && (
-                  <div className="flex gap-3 text-sm">
+                  <div className="flex flex-col gap-2 text-sm">
                     {typeof project.github === 'string' ? (
                       <a
                         href={project.github}
