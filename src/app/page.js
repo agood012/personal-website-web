@@ -5,10 +5,10 @@ export default function Home() {
         {/* Hero Section */}
         <div className="text-center">
           <h2 className="text-5xl font-bold text-gray-900 dark:text-white mb-6">
-            Hi, I'm Andrew
+            Hi, I&apos;m Andrew
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
-            I'm passionate about creating meaningful digital experiences and sharing my journey through technology, design, and innovation.
+            I&apos;m passionate about creating meaningful digital experiences and sharing my journey through technology, design, and innovation.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
